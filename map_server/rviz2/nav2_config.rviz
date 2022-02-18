@@ -6,7 +6,6 @@ Panels:
       Expanded:
         - /Global Options1
         - /Map1/Topic1
-        - /PoseArray1
       Splitter Ratio: 0.5
     Tree Height: 621
   - Class: rviz_common/Selection
@@ -97,8 +96,6 @@ Visualization Manager:
           Value: true
         robot_imu_link:
           Value: true
-        robot_left_wheel_link:
-          Value: true
         robot_odom:
           Value: true
         robot_omni_backwheel_link:
@@ -106,8 +103,6 @@ Visualization Manager:
         robot_omni_front_leftwheel_link:
           Value: true
         robot_omni_front_rightwheel_link:
-          Value: true
-        robot_right_wheel_link:
           Value: true
         robot_top_cover_link:
           Value: true
@@ -137,15 +132,11 @@ Visualization Manager:
                     {}
                 robot_imu_link:
                   {}
-                robot_left_wheel_link:
-                  {}
                 robot_omni_backwheel_link:
                   {}
                 robot_omni_front_leftwheel_link:
                   {}
                 robot_omni_front_rightwheel_link:
-                  {}
-                robot_right_wheel_link:
                   {}
               robot_top_cover_link:
                 {}
@@ -186,14 +177,14 @@ Visualization Manager:
       Enabled: true
       Invert Rainbow: false
       Max Color: 255; 255; 255
-      Max Intensity: 0
+      Max Intensity: 8000
       Min Color: 0; 0; 0
       Min Intensity: 0
       Name: LaserScan
       Position Transformer: XYZ
       Selectable: true
       Size (Pixels): 3
-      Size (m): 0.009999999776482582
+      Size (m): 0.03999999910593033
       Style: Flat Squares
       Topic:
         Depth: 5
@@ -204,12 +195,12 @@ Visualization Manager:
       Use Fixed Frame: true
       Use rainbow: true
       Value: true
-    - Alpha: 0.699999988079071
+    - Alpha: 0.5
       Class: rviz_default_plugins/Map
-      Color Scheme: map
+      Color Scheme: costmap
       Draw Behind: false
       Enabled: true
-      Name: Map
+      Name: Global costmap
       Topic:
         Depth: 5
         Durability Policy: Volatile
@@ -229,7 +220,7 @@ Visualization Manager:
       Color Scheme: costmap
       Draw Behind: false
       Enabled: true
-      Name: Map
+      Name: Local costmap
       Topic:
         Depth: 5
         Durability Policy: Volatile
@@ -349,7 +340,7 @@ Visualization Manager:
       Class: rviz_default_plugins/Polygon
       Color: 25; 255; 0
       Enabled: true
-      Name: Polygon
+      Name: Robot footprint
       Topic:
         Depth: 5
         Durability Policy: Volatile
@@ -400,7 +391,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 0.9024360775947571
+      Distance: 9.471012115478516
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -415,10 +406,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.4997968077659607
+      Pitch: 0.7847967743873596
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 4.463581085205078
+      Yaw: 1.1203961372375488
     Saved: ~
 Window Geometry:
   Displays:
