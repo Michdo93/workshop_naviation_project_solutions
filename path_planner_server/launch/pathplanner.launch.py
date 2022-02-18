@@ -20,7 +20,6 @@ def generate_launch_description():
     remappings = [('/cmd_vel', '/robot/cmd_vel')]
 
     return LaunchDescription([ 
-
         # Launches local costmap stuff also    
         Node(
             package='nav2_controller',

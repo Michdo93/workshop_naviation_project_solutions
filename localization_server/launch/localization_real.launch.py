@@ -6,8 +6,8 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     
-    nav2_yaml = os.path.join(get_package_share_directory('localization_server'), 'config', 'amcl_config_initialized_real.yaml')
-    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'new_real_map.yaml')
+    nav2_yaml = os.path.join(get_package_share_directory('localization_server'), 'config', 'amcl_config_real.yaml')
+    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'real_map.yaml')
 
     return LaunchDescription([
         Node(
@@ -15,7 +15,7 @@ def generate_launch_description():
             executable='map_server',
             name='map_server',
             output='screen',
-            parameters=[{'use_sim_time': True}, 
+            parameters=[{'use_sim_time': False}, 
                         {'yaml_filename':map_file}]
         ),
             
@@ -32,7 +32,7 @@ def generate_launch_description():
             executable='lifecycle_manager',
             name='lifecycle_manager_localization',
             output='screen',
-            parameters=[{'use_sim_time': True},
+            parameters=[{'use_sim_time': False},
                         {'autostart': True},
                         {'node_names': ['map_server', 'amcl']}]
         )
