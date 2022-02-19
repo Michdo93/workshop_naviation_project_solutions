@@ -5,7 +5,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     
-    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'neobotix_area.yaml')
+    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'warehouse.yaml')
 
     return LaunchDescription([
         Node(

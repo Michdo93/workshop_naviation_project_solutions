@@ -5,11 +5,11 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
 
-    controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'controller_course.yaml')
+    controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'controller_real.yaml')
     default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'behavior_course.xml')
-    planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'planner_server_course.yaml')
-    recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'recovery_course.yaml')
-
+    planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'planner_server_real.yaml')
+    recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'recovery_real.yaml')
+    bt_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'bt_real.yaml')
     
     return LaunchDescription([     
         Node(
@@ -30,6 +30,7 @@ def generate_launch_description():
             package='nav2_recoveries',
             executable='recoveries_server',
             name='recoveries_server',
+            parameters=[recovery_yaml],
             output='screen'),
 
         Node(
@@ -37,7 +38,7 @@ def generate_launch_description():
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
-            parameters=[recovery_yaml, {'default_bt_xml_filename': default_bt_xml_path}]),
+            parameters=[bt_yaml, {'default_bt_xml_filename': default_bt_xml_path}]),
 
         Node(
             package='nav2_lifecycle_manager',
