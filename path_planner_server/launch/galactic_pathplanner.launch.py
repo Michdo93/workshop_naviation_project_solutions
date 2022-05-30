@@ -5,32 +5,34 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
 
-    controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'controller_course.yaml')
-    planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'planner_server_course.yaml')
-    recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'recovery_course.yaml')
-    default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'behavior_course.xml')
-    
+    controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_controller.yaml')
+    planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_planner_server.yaml')
+    recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_recovery.yaml')
+    bt_navigator_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_bt_navigator.yaml')
+
+    default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_behavior.xml')
     
 
     remappings = [('/cmd_vel', '/robot/cmd_vel')]
 
     return LaunchDescription([ 
-        # Launches local costmap stuff also    
         Node(
             package='nav2_controller',
             executable='controller_server',
             name='controller_server',
             output='screen',
             parameters=[controller_yaml],
-            remappings=remappings),
+            remappings=remappings
+        ),
         
-        #  Launches global costmap stuff
         Node(
             package='nav2_planner',
             executable='planner_server',
             name='planner_server',
             output='screen',
-            parameters=[planner_yaml]),
+            parameters=[planner_yaml],
+            remappings=remappings
+        ),
          
         Node(
             package='nav2_recoveries',
@@ -38,14 +40,17 @@ def generate_launch_description():
             name='recoveries_server',
             parameters=[recovery_yaml],
             remappings=remappings,
-            output='screen'),
+            output='screen'
+        ),
 
         Node(
             package='nav2_bt_navigator',
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
-            parameters=[recovery_yaml, {'default_bt_xml_filename': default_bt_xml_path}]),
+            parameters=[bt_navigator_yaml, {'default_bt_xml_filename': default_bt_xml_path}],
+            remappings=remappings
+        ),
 
         Node(
             package='nav2_lifecycle_manager',
@@ -53,9 +58,6 @@ def generate_launch_description():
             name='lifecycle_manager_pathplanner',
             output='screen',
             parameters=[{'autostart': True},
-                        {'node_names': ['controller_server',
-                                        'planner_server',
-                                        'recoveries_server',
-                                        'bt_navigator'
-                                        ]}])
+                        {'node_names': ['controller_server', 'planner_server', 'recoveries_server', 'bt_navigator']}]
+        )
     ])
