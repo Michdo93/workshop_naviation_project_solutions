@@ -48,7 +48,7 @@ def generate_launch_description():
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
-            parameters=[bt_navigator_yaml, {'default_bt_xml_filename': default_bt_xml_path}],
+            parameters=[bt_navigator_yaml, {'default_nav_to_pose_bt_xml': default_bt_xml_path}],
             remappings=remappings
         ),
 
