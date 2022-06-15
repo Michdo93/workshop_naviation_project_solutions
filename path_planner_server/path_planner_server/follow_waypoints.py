@@ -92,7 +92,7 @@ def main():
     # go back to start
     # initial_pose.header.stamp = navigator.get_clock().now().to_msg()
     # navigator.goToPose(initial_pose)
-        while not navigator.isNavComplete:
+        while not navigator.isTaskComplete:
             pass
 
         # exit(0)
