@@ -73,7 +73,7 @@ def main():
         # Do something during our route (e.x. AI to analyze stock information or upload to the cloud)
         # Simply print the current waypoint ID for the demonstation
         i = 0
-        while not navigator.isNavComplete():
+        while not navigator.isTaskComplete():
             i = i + 1
             feedback = navigator.getFeedback()
             if feedback and i % 5 == 0:
