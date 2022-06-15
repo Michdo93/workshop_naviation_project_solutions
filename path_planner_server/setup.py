@@ -24,6 +24,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'follow_waypoints_exe = path_planner_server.follow_waypoints:main'
         ],
     },
 )

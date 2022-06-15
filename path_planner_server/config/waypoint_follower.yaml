@@ -1,0 +1,27 @@
+waypoint_follower:
+  ros__parameters:
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: "wait_at_waypoint"
+    wait_at_waypoint:
+      plugin: "nav2_waypoint_follower::WaitAtWaypoint"
+      enabled: True
+      waypoint_pause_duration: 200
+
+
+
+
+# Photo at waypoint: needs to have camera topic bridged
+
+# waypoint_follower:
+#   ros__parameters:
+#     loop_rate: 20
+#     stop_on_failure: false
+#     waypoint_task_executor_plugin: "photo_at_waypoint"
+#     photo_at_waypoint:
+#       plugin: "nav2_waypoint_follower::PhotoAtWaypoint"
+#       enabled: True
+#       image_topic: "/robot/front_rgbd_camera/rgb/image_raw"
+#       save_dir: "/home/user"
+#       image_format: "png"
+#       
