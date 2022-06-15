@@ -20,7 +20,7 @@ from geometry_msgs.msg import PoseStamped
 from rclpy.duration import Duration
 import rclpy
 
-from nav2_simple_commander.robot_navigator import BasicNavigator, NavigationResult
+from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 
 def main():
@@ -81,12 +81,12 @@ def main():
                     str(feedback.current_waypoint + 1) + '/' + str(len(inspection_points)))
 
         result = navigator.getResult()
-        if result == NavigationResult.SUCCEEDED:
+        if result == TaskResult.SUCCEEDED:
             print('Inspection of shelves complete! Returning to start...')
-        elif result == NavigationResult.CANCELED:
+        elif result == TaskResult.CANCELED:
             print('Inspection of shelving was canceled. Returning to start...')
             exit(1)
-        elif result == NavigationResult.FAILED:
+        elif result == TaskResult.FAILED:
             print('Inspection of shelving failed! Returning to start...')
 
     # go back to start
