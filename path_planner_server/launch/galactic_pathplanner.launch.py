@@ -13,7 +13,7 @@ def generate_launch_description():
     default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_behavior.xml')
     
 
-    remappings = [('/cmd_vel', '/robot/cmd_vel')]
+    remappings = [('/cmd_vel', '/commands/velocity')]
 
     return LaunchDescription([ 
         Node(

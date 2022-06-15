@@ -6,8 +6,8 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     
-    nav2_yaml = os.path.join(get_package_share_directory('localization_server'), 'config', 'amcl_config_initialized.yaml')
-    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'simulation_map.yaml')
+    nav2_yaml = os.path.join(get_package_share_directory('localization_server'), 'config', 'amcl_config.yaml')
+    map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'cafe_map.yaml')
 
     return LaunchDescription([
         Node(
