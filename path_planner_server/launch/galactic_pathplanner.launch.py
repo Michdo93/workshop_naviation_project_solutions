@@ -9,8 +9,8 @@ def generate_launch_description():
     planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_planner_server.yaml')
     recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_recovery.yaml')
     bt_navigator_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_bt_navigator.yaml')
-    waypoint_follower_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'waypoint_follower.yaml')
     default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_behavior.xml')
+    waypoint_follower_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'waypoint_follower.yaml')
     
 
     remappings = [('/cmd_vel', '/commands/velocity')]
