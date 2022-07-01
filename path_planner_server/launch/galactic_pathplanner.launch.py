@@ -11,13 +11,14 @@ def generate_launch_description():
     bt_navigator_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_bt_navigator.yaml')
     default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_behavior.xml')
     waypoint_follower_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'waypoint_follower.yaml')
-    
+    namespace = 'barista_1'
 
-    remappings = [('/cmd_vel', '/commands/velocity')]
+    remappings = [('/cmd_vel', '/' + namespace + '/cmd_vel')]
 
     return LaunchDescription([ 
         Node(
             package='nav2_controller',
+            namespace=namespace,
             executable='controller_server',
             name='controller_server',
             output='screen',
@@ -27,6 +28,7 @@ def generate_launch_description():
         
         Node(
             package='nav2_planner',
+            namespace=namespace,
             executable='planner_server',
             name='planner_server',
             output='screen',
@@ -36,6 +38,7 @@ def generate_launch_description():
          
         Node(
             package='nav2_recoveries',
+            namespace=namespace,
             executable='recoveries_server',
             name='recoveries_server',
             parameters=[recovery_yaml],
@@ -45,6 +48,7 @@ def generate_launch_description():
         
         Node(
             package='nav2_waypoint_follower',
+            namespace=namespace,
             executable='waypoint_follower',
             name='waypoint_follower',
             output='screen',
@@ -52,6 +56,7 @@ def generate_launch_description():
 
         Node(
             package='nav2_bt_navigator',
+            namespace=namespace,
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
@@ -61,6 +66,7 @@ def generate_launch_description():
 
         Node(
             package='nav2_lifecycle_manager',
+            namespace=namespace,
             executable='lifecycle_manager',
             name='lifecycle_manager_pathplanner',
             output='screen',
