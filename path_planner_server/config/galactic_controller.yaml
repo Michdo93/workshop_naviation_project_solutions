@@ -50,8 +50,8 @@ controller_server:
       trans_stopped_velocity: 0.25
       short_circuit_trajectory_evaluation: True
       stateful: True
-      # critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
-      critics: ["RotateToGoal", "Oscillation", "ObstacleFootprint", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
+      # critics: ["RotateToGoal", "Oscillation", "ObstacleFootprint", "GoalAlign", "PathAlign", "PathDist", "GoalDist"]
       BaseObstacle.scale: 0.02
       PathAlign.scale: 32.0
       PathAlign.forward_point_distance: 0.1
@@ -68,8 +68,8 @@ local_costmap:
     ros__parameters:
       update_frequency: 20.0
       publish_frequency: 10.0
-      global_frame: odom
-      robot_base_frame: base_footprint
+      global_frame: barista_1/odom
+      robot_base_frame: barista_1/base_footprint
       use_sim_time: True
       rolling_window: true
       width: 3
@@ -93,7 +93,7 @@ local_costmap:
         mark_threshold: 0
         observation_sources: scan
         scan:
-          topic: /scan
+          topic: barista_1/scan
           max_obstacle_height: 2.0
           clearing: True
           marking: True

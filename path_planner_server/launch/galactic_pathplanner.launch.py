@@ -18,7 +18,7 @@ def generate_launch_description():
     return LaunchDescription([ 
         Node(
             package='nav2_controller',
-            namespace=namespace,
+            # namespace=namespace,
             executable='controller_server',
             name='controller_server',
             output='screen',
@@ -28,7 +28,7 @@ def generate_launch_description():
         
         Node(
             package='nav2_planner',
-            namespace=namespace,
+            # namespace=namespace,
             executable='planner_server',
             name='planner_server',
             output='screen',
@@ -38,7 +38,7 @@ def generate_launch_description():
          
         Node(
             package='nav2_recoveries',
-            namespace=namespace,
+            # namespace=namespace,
             executable='recoveries_server',
             name='recoveries_server',
             parameters=[recovery_yaml],
@@ -46,17 +46,17 @@ def generate_launch_description():
             output='screen'
         ),
         
-        Node(
-            package='nav2_waypoint_follower',
-            namespace=namespace,
-            executable='waypoint_follower',
-            name='waypoint_follower',
-            output='screen',
-            parameters=[waypoint_follower_yaml]),
+        # Node(
+        #     package='nav2_waypoint_follower',
+        #     namespace=namespace,
+        #     executable='waypoint_follower',
+        #     name='waypoint_follower',
+        #     output='screen',
+        #     parameters=[waypoint_follower_yaml]),
 
         Node(
             package='nav2_bt_navigator',
-            namespace=namespace,
+            # namespace=namespace,
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
@@ -66,11 +66,11 @@ def generate_launch_description():
 
         Node(
             package='nav2_lifecycle_manager',
-            namespace=namespace,
+            # namespace=namespace,
             executable='lifecycle_manager',
             name='lifecycle_manager_pathplanner',
             output='screen',
             parameters=[{'autostart': True},
-                        {'node_names': ['controller_server', 'planner_server', 'recoveries_server', 'bt_navigator','waypoint_follower']}]
+                        {'node_names': ['controller_server', 'planner_server', 'recoveries_server', 'bt_navigator']}]
         )
     ])
