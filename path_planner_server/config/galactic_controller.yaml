@@ -1,5 +1,6 @@
-controller_server:
+/barista_1/controller_server:
   ros__parameters:
+    cmd_vel_topic: /barista_1/cmd_vel
     use_sim_time: True
     controller_frequency: 20.0
     min_x_velocity_threshold: 0.001
@@ -63,7 +64,7 @@ controller_server:
       RotateToGoal.slowing_factor: 5.0
       RotateToGoal.lookahead_time: -1.0
 
-local_costmap:
+/barista_1/local_costmap:
   local_costmap:
     ros__parameters:
       update_frequency: 20.0

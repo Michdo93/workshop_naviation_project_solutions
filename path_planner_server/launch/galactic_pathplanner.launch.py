@@ -7,18 +7,20 @@ def generate_launch_description():
 
     controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_controller.yaml')
     planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_planner_server.yaml')
-    recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_recovery.yaml')
+    recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'bob.yaml')
     bt_navigator_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_bt_navigator.yaml')
     default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'galactic_behavior.xml')
     waypoint_follower_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'waypoint_follower.yaml')
     namespace = 'barista_1'
 
-    remappings = [('/cmd_vel', '/' + namespace + '/cmd_vel')]
+    remappings = [('barista_X/cmd_vel', 'barista_1/cmd_vel')]
+    # remappings = [('map', 'barista_1/map')]
+
 
     return LaunchDescription([ 
         Node(
             package='nav2_controller',
-            # namespace=namespace,
+            namespace=namespace,
             executable='controller_server',
             name='controller_server',
             output='screen',
@@ -28,7 +30,7 @@ def generate_launch_description():
         
         Node(
             package='nav2_planner',
-            # namespace=namespace,
+            namespace=namespace,
             executable='planner_server',
             name='planner_server',
             output='screen',
@@ -38,7 +40,7 @@ def generate_launch_description():
          
         Node(
             package='nav2_recoveries',
-            # namespace=namespace,
+            namespace=namespace,
             executable='recoveries_server',
             name='recoveries_server',
             parameters=[recovery_yaml],
@@ -56,7 +58,7 @@ def generate_launch_description():
 
         Node(
             package='nav2_bt_navigator',
-            # namespace=namespace,
+            namespace=namespace,
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
@@ -66,7 +68,7 @@ def generate_launch_description():
 
         Node(
             package='nav2_lifecycle_manager',
-            # namespace=namespace,
+            namespace=namespace,
             executable='lifecycle_manager',
             name='lifecycle_manager_pathplanner',
             output='screen',

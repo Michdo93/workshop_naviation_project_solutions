@@ -10,7 +10,7 @@ def generate_launch_description():
     
     nav2_yaml = os.path.join(get_package_share_directory('localization_server'), 'config', 'amcl_config.yaml')
     map_file = os.path.join(get_package_share_directory('map_server'), 'config', 'office_backroom.yaml')
-    # namespace = 'barista_1'
+    namespace = 'barista_1'
 
     # want to be able to user argument to change namespace from command line
     # namespace_arg = DeclareLaunchArgument("barista_namespace", default_value=TextSubstitution(text=namespace))
@@ -26,7 +26,8 @@ def generate_launch_description():
             name='map_server',
             output='screen',
             parameters=[{'use_sim_time': True}, 
-                        {'yaml_filename':map_file}]
+                        {'yaml_filename':map_file},
+                        {'topic_name': '/barista_1/map'}]
         ),
             
         Node(
