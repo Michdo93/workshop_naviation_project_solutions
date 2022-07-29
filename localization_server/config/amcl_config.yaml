@@ -1,6 +1,6 @@
 amcl:
   ros__parameters:
-    use_sim_time: true
+    use_sim_time: false
     alpha1: 0.2
     alpha2: 0.2
     alpha3: 0.2
@@ -37,18 +37,18 @@ amcl:
     z_max: 0.05
     z_rand: 0.5
     z_short: 0.05
-    set_initial_pose: false
+    set_initial_pose: true
     initial_pose:
-      x: 2.986
-      y: -0.298
-      yaw: 2.840
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
     scan_topic: "barista_1/scan"
     map_topic: "barista_1/map"
 
 amcl_map_client:
   ros__parameters:
-    use_sim_time: True
+    use_sim_time: false
 
 amcl_rclcpp_node:
   ros__parameters:
-    use_sim_time: True
+    use_sim_time: false
