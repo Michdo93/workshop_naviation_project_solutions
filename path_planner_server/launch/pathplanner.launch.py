@@ -5,17 +5,12 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
 
-    # controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'controller.yaml')
-    # configured_params = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'nav2_params.yaml')
     controller_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'controller.yaml')
     planner_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'planner_server.yaml')
     recovery_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'recovery.yaml')
     bt_yaml = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'bt.yaml')
 
-
     default_bt_xml_path = os.path.join(get_package_share_directory('path_planner_server'), 'config', 'behaviour_rodrigo.xml')
-    
-    
 
 
     return LaunchDescription([ 
