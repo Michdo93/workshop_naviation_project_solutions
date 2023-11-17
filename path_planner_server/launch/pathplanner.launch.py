@@ -17,7 +17,6 @@ def generate_launch_description():
     
     
 
-    remappings = [('/cmd_vel', '/robot/cmd_vel')]
 
     return LaunchDescription([ 
         # Launches local costmap stuff also    
@@ -27,7 +26,7 @@ def generate_launch_description():
             name='controller_server',
             output='screen',
             parameters=[controller_yaml],
-            remappings=remappings),
+            ),
         
         #  Launches global costmap stuff
         Node(
@@ -38,11 +37,10 @@ def generate_launch_description():
             parameters=[planner_yaml]),
          
         Node(
-            package='nav2_recoveries',
-            executable='recoveries_server',
-            name='recoveries_server',
+            package='nav2_behaviors',
+            executable='behavior_server',
+            name='behavior_server',
             parameters=[recovery_yaml],
-            remappings=remappings,
             output='screen'),
 
         Node(
@@ -60,7 +58,7 @@ def generate_launch_description():
             parameters=[{'autostart': True},
                         {'node_names': ['controller_server',
                                         'planner_server',
-                                        'recoveries_server',
+                                        'behavior_server',
                                         'bt_navigator'
                                         ]}])
     ])
